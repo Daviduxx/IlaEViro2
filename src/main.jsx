@@ -5,6 +5,7 @@ import './styles/main.scss';
 import App from './App.jsx'
 import Login from './pages/Login.jsx'
 import Admin from './pages/Admin.jsx'
+import NotFound from './pages/NotFound.jsx';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { AuthProvider } from './context/Authcontext.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
@@ -25,6 +26,10 @@ const router = createBrowserRouter([
         <Admin></Admin>
       </ProtectedRoute>
     )
+  },
+  {
+    path: '/*',
+    element: <NotFound></NotFound>
   }
 ])
 

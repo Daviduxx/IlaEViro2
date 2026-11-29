@@ -94,7 +94,7 @@ function Rsvp() {
 
                         <p className="rsvp-intro">
                             Il nostro giorno speciale non sarebbe lo stesso senza di voi.<br></br>
-                            Ti preghiamo di farci sapere se sarai dei nostri entro il <br></br><b>15 gennaio 2027</b>
+                            Ti preghiamo di farci sapere se sarai dei nostri entro il <br></br><b>20 Marzo 2027</b>
                         </p>
 
                         <div className="rsvp-divider">✦</div>

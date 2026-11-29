@@ -1,0 +1,55 @@
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+
+    background: var(--color-midnight);
+    color: var(--color-champagne);
+
+    text-align: center;
+}
+
+.error-content {
+    max-width: 600px;
+}
+
+.error-subtitle {
+    letter-spacing: 0.3em;
+    font-size: 0.8rem;
+}
+
+.error-content h1 {
+    font-size: clamp(6rem, 20vw, 12rem);
+    line-height: 1;
+    margin: 1rem 0;
+    color: var(--color-champagne);
+}
+
+.error-content h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.error-content p {
+    line-height: 1.7;
+}
+
+.error-button {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.9rem 2rem;
+
+    border: 1px solid var(--color-champagne);
+    color: var(--color-champagne);
+    text-decoration: none;
+
+    transition: background 0.3s, color 0.3s;
+}
+
+.error-button:hover {
+    background: var(--color-champagne);
+    color: var(--color-midnight);
+}
