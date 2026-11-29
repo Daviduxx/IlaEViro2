@@ -1,9 +1,8 @@
 .container {
-    background-image:
-        url('/public/4.webp');
+    background-image: url('/4.webp');
     background-size: cover;
     background-position: right;
-    background-attachment: fixed;
+    background-attachment: scroll;
     background-repeat: no-repeat;
 }
 
