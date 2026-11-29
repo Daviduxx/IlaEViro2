@@ -12,7 +12,7 @@ function Abovefold() {
                 <h1>Ilaria & Giulio</h1>
                 <h2>Una storia da vivere <br></br>con voi</h2>
                 <SectionDivider></SectionDivider>
-                <h4>Siamo lieti di invitarvi ufficialmente alla prima cinematografica più attessa dell'anno!</h4>
+                <h4>Siamo lieti di invitarvi ufficialmente alla <br></br>prima cinematografica più attessa dell'anno!</h4>
                 <Button onClick={() => {
                     document.getElementById('rsvp')?.scrollIntoView({
                         behavior: 'smooth'

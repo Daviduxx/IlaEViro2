@@ -28,9 +28,7 @@ function ThankYou() {
                 <div className="thankyou-divider">✦</div>
 
                 <p className="thankyou-message">
-                    Presto partiremo per un'altra avventura: un incredibile road trip alla scoperta dell'Irlanda!
-                    Se ci conoscete sapete bene quanto siamo legati a questa terrae cosa significa per noi, perciò vi lasciamo qualche informazione se
-                    vorreste contribuire a questo viaggio.
+                    Il nostro prossimo sogno? Un road trip alla scoperta dell’Irlanda, una terra che amiamo e che significa tanto per noi! Se vi farà piacere aiutarci a realizzare questa avventura, abbiamo lasciato qui qualche informazione. Ogni contributo sarà un pensiero speciale da portare con noi lungo il viaggio!
                 </p>
 
                 <div className="gift-card">

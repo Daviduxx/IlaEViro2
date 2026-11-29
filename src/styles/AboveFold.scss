@@ -1,5 +1,7 @@
 .container {
-    background-image: url('/4.webp');
+    background: linear-gradient(rgba(0, 0, 0, 0.814),
+            rgba(21, 22, 22, 0.766)),
+        url('/4.webp');
     background-size: contain;
     background-attachment: scroll;
     background-repeat: no-repeat;
@@ -11,7 +13,7 @@
     flex-direction: column;
     justify-content: center; // orizzontale
     align-items: center; // verticale
-    margin-top: 6rem;
+    margin-top: 3rem;
     padding: var(--space-md);
 
     img {
