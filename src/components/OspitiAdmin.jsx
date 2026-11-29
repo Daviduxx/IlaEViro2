@@ -27,11 +27,9 @@ function Ospiti() {
                 .order("created_at", { ascending: true });
 
             if (error) throw error;
-            console.log(data)
             setOspiti(data);
 
         } catch (error) {
-
             console.error(error);
             setErrorMessage("Impossibile recuperare gli ospiti.");
 

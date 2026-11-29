@@ -29,7 +29,6 @@ function Camere() {
             if (error) throw error;
 
             setCamere(data);
-
         } catch (error) {
 
             console.error(error);
@@ -43,7 +42,6 @@ function Camere() {
     useEffect(() => {
         getCamere();
     }, []);
-
 
     // APERTURA MODIFICA
     const handleEdit = (camera) => {
@@ -158,8 +156,8 @@ function Camere() {
             <div className="count">
 
                 <p>Registrazioni totali: {camere.length}</p>
-                <p>Numero persone prenotate: {camere.reduce((s, o) => s + o.numeroPersone, 0)}</p>
-                <p>Letti aggiuntivi richiesti: {camere.reduce((s, o) => s + o.lettiAggiuntivi, 0)}</p>
+                <p>Numero persone prenotate: {camere.reduce((s, o) => s + o.numero_persone, 0)}</p>
+                <p>Letti aggiuntivi richiesti: {camere.reduce((s, o) => s + o.letti_aggiuntivi, 0)}</p>
             </div>
 
             {errorMessage && (
