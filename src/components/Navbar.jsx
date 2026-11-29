@@ -1,29 +1,77 @@
-import { useAuth } from '../context/Authcontext.jsx'
+
+import { useState } from 'react';
+import { useAuth } from '../context/Authcontext.jsx';
 import { Link } from 'react-router-dom';
 import '../styles/Navbar.scss';
 
 function Navbar() {
 
-    const { session, logout } = useAuth()
+    const { session, logout } = useAuth();
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    const closeMenu = () => setMenuOpen(false);
+
     return (
         <nav className="navbar">
 
-            <Link to="/" className="navbar-logo">
-                <img src="/logo.png" alt="" className='logo' />
+            <Link to="/" className="navbar-logo" onClick={closeMenu}>
+                <img src="/logo.png" alt="Logo IlaViro" className="logo" />
             </Link>
 
-            <div className='buttonContainer'>
+            {
+                session && (
+                    <button
+                        className="hamburger"
+                        onClick={() => setMenuOpen(!menuOpen)}
+                        aria-label="Apri o chiudi il menu"
+                        aria-expanded={menuOpen}
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
 
-                <div className="navbar-links">
-                    <Link to="/admin" >
-                        <button className={`${session ? '' : 'notVisible'}`}>Admin</button>
-                    </Link>
-                </div>
-                <div className="navbar-links">
-                    <button onClick={logout} className={`${session ? '' : 'notVisible'}`}>Logout</button>
-                </div>
+                )
+            }
+
+            <div className={`buttonContainer ${menuOpen ? 'open' : ''}`}>
+
+                {session && (
+                    <>
+                        <p className="admin-email">
+                            {session?.user?.email}
+                        </p>
+
+                        <Link to="/admin" onClick={closeMenu}>
+                            <button className="nav-button">
+                                Admin
+                            </button>
+                        </Link>
+                        <Link to="/cambiapassword">
+                            <button
+                                className="nav-button"
+                                onClick={() => {
+                                    closeMenu();
+                                }}
+                            >
+                                Cambia Password
+                            </button>
+
+                        </Link>
+
+                        <button
+                            className="nav-button"
+                            onClick={() => {
+                                closeMenu();
+                                logout();
+                            }}
+                        >
+                            Logout
+                        </button>
+                    </>
+                )}
+
             </div>
-
 
         </nav>
     );

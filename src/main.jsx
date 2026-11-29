@@ -9,6 +9,7 @@ import NotFound from './pages/NotFound.jsx';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { AuthProvider } from './context/Authcontext.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import PaginaCambioPassword from './pages/PaginaCambioPassword.jsx';
 
 const router = createBrowserRouter([
   {
@@ -24,6 +25,14 @@ const router = createBrowserRouter([
     element: (
       <ProtectedRoute>
         <Admin></Admin>
+      </ProtectedRoute>
+    )
+  },
+  {
+    path: '/cambiapassword',
+    element: (
+      <ProtectedRoute>
+        <PaginaCambioPassword></PaginaCambioPassword>
       </ProtectedRoute>
     )
   },

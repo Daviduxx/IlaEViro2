@@ -3,61 +3,133 @@
 }
 
 img.logo {
-    width: 50px
+    width: 50px;
+    display: block;
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 0px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     padding: var(--space-md);
-    background-color: tr;
+    position: relative;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
     .buttonContainer {
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
         align-items: center;
-        gap: 40px;
+        gap: 30px;
     }
 }
 
 .navbar-logo {
-    font-size: 24px;
-    font-weight: bold;
+    display: flex;
+    align-items: center;
     text-decoration: none;
-    color: #333333;
 }
 
-.navbar-links {
-    display: flex;
+.admin-email {
+    color: var(--color-midnight);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
 
-    button {
-        width: 100%;
-        padding: 10px 20px;
-        margin: 0 20px;
+.nav-button {
+    padding: 10px 20px;
 
-        background: var(--color-hollywood-red);
-        color: var(--color-champagne);
+    background: var(--color-hollywood-red);
+    color: var(--color-champagne);
+
+    border: 1px solid var(--color-gold);
+    outline: 1px solid var(--color-gold);
+    outline-offset: 3px;
+
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: var(--color-midnight);
+        color: var(--color-gold);
+        transform: translateY(-2px);
+    }
+}
+
+/* Hamburger: nascosto su desktop */
+
+.hamburger {
+    display: none;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+
+        width: 40px;
+        height: 40px;
 
         border: 1px solid var(--color-gold);
-        outline: 1px solid var(--color-gold);
-        outline-offset: 4px;
-
-        font-family: var(--font-ui);
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-
+        background: transparent;
         cursor: pointer;
-        transition: all 0.3s ease;
 
-        &:hover {
+        span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            margin: 0 auto;
             background: var(--color-midnight);
-            color: var(--color-gold);
-            transform: translateY(-3px);
+            transition: 0.3s ease;
+        }
+    }
+
+    .buttonContainer {
+        display: none !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 25px !important;
+
+        padding: 30px 25px;
+        background: var(--color-champagne);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.12);
+
+        &.open {
+            display: flex !important;
+        }
+
+        .admin-email {
+            text-align: center;
+            margin: 0;
+        }
+
+        a {
+            width: 100%;
+        }
+
+        .nav-button {
+            width: 100%;
+            margin: 0;
         }
     }
 }
