@@ -14,16 +14,28 @@ const eventi = [
         icona: '💍'
     },
     {
-        orario: '12:15',
+        orario: '13:00',
         titolo: 'Aperitivo',
         descrizione: 'Un brindisi insieme per dare inizio ai festeggiamenti.',
         icona: '🥂'
     },
     {
-        orario: '13:00',
+        orario: '14:00',
         titolo: 'Pranzo',
         descrizione: 'Si comincia con il pranzo, tra buon cibo, sorrisi e momenti da condividere.',
         icona: '🍽️'
+    },
+    {
+        orario: '17:30',
+        titolo: 'Taglio torta e Cigar Corner',
+        descrizione: 'La festa continua',
+        icona: '🍰'
+    },
+    {
+        orario: '18:00',
+        titolo: 'Open Bar',
+        descrizione: 'Si beve e si balla in pieno stile anni \'30',
+        icona: '🍹'
     }
 ];
 
