@@ -1,6 +1,7 @@
 import '../styles/CambioPassword.scss'
 import { useState } from "react";
 import { supabase } from "../utils/supabase";
+import { Link } from 'react-router-dom';
 
 function CambioPassword() {
 
@@ -89,9 +90,19 @@ function CambioPassword() {
 
                 {successo && <p className="success">{successo}</p>}
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Aggiornamento..." : "Aggiorna password"}
-                </button>
+                {
+                    successo.length > 0 && successo != null ? (
+                        <Link to="/admin">
+                            <button>
+                                Torna alla Admin Page
+                            </button>
+                        </Link>
+                    ) : (
+                        <button type="submit" disabled={loading}>
+                            {loading ? "Aggiornamento..." : "Aggiorna password"}
+                        </button>
+                    )
+                }
 
             </form>
 

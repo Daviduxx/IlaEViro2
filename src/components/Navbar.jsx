@@ -39,13 +39,13 @@ function Navbar() {
 
                 {session && (
                     <>
-                        {location.pathname === '/admin' && (
+                        {location.pathname !== '/' && (
                             <p className="admin-email">
                                 {session?.user?.email}
                             </p>
                         )}
 
-                        {location.pathname === '/' && (
+                        {location.pathname !== '/admin' && (
                             <Link to="/admin" onClick={closeMenu}>
                                 <button className="nav-button">
                                     Admin
