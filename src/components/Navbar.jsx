@@ -1,7 +1,6 @@
-
 import { useState } from 'react';
 import { useAuth } from '../context/Authcontext.jsx';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import '../styles/Navbar.scss';
 
 function Navbar() {
@@ -10,6 +9,8 @@ function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
 
     const closeMenu = () => setMenuOpen(false);
+
+    const location = useLocation()
 
     return (
         <nav className="navbar">
@@ -38,26 +39,32 @@ function Navbar() {
 
                 {session && (
                     <>
-                        <p className="admin-email">
-                            {session?.user?.email}
-                        </p>
+                        {location.pathname === '/admin' && (
+                            <p className="admin-email">
+                                {session?.user?.email}
+                            </p>
+                        )}
 
-                        <Link to="/admin" onClick={closeMenu}>
-                            <button className="nav-button">
-                                Admin
-                            </button>
-                        </Link>
-                        <Link to="/cambiapassword">
-                            <button
-                                className="nav-button"
-                                onClick={() => {
-                                    closeMenu();
-                                }}
-                            >
-                                Cambia Password
-                            </button>
+                        {location.pathname === '/' && (
+                            <Link to="/admin" onClick={closeMenu}>
+                                <button className="nav-button">
+                                    Admin
+                                </button>
+                            </Link>
+                        )}
 
-                        </Link>
+                        {location.pathname === '/admin' && (
+                            <Link to="/cambiapassword">
+                                <button
+                                    className="nav-button"
+                                    onClick={() => {
+                                        closeMenu();
+                                    }}
+                                >
+                                    Cambia Password
+                                </button>
+                            </Link>
+                        )}
 
                         <button
                             className="nav-button"
