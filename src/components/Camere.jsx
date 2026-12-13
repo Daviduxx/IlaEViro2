@@ -105,8 +105,7 @@ function Camere() {
             <h2>Camere esaurite!</h2>
 
             <p>
-                Purtroppo tutte le camere a disposizione
-                dagli sposi sono state prenotate.<br></br>
+                Purtroppo tutte le camere a disposizione sono state prenotate.<br></br>
                 Sarà comunque possibile soggiornare nelle
                 strutture B&B presenti nelle vicinanze.<br></br>
                 Per ricevere maggiori informazioni o supporto
