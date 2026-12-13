@@ -219,3 +219,19 @@
         transform: translateY(0);
     }
 }
+
+.camere-esaurite {
+    p {
+        text-align: center;
+        color: var(--color-old-paper);
+        font-size: 0.9rem;
+        line-height: 1.7;
+        padding: 40px 20px;
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--color-gold);
+        font-size: 1.5rem;
+    }
+}

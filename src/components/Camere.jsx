@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { supabase } from '../utils/supabase.jsx'
 import '../styles/Rsvp.scss'
 import SuccessModal from "./SuccessModal.jsx";
 
 function Camere() {
+
+    const maxCamere = 5;
 
     const [formData, setFormData] = useState({
         nome: '',
@@ -17,6 +19,8 @@ function Camere() {
     const [inviato, setInviato] = useState(false)
     const [showSuccess, setShowSuccess] = useState(false);
     const [errorMessage, setErrorMessage] = useState("")
+    const [errorCount, setErrorCountMessage] = useState("")
+    const [numeroCamere, setNumeroCamere] = useState(0);
 
     const handleError = (err) => {
 
@@ -31,6 +35,22 @@ function Camere() {
                 return 'Attenzione! Si è verificato un problema. Verifica che i campi siano inseriti correttamente'
         }
     }
+
+    useEffect(() => {
+        const fetchCountCamere = async () => {
+            const { data, error } = await supabase
+                .rpc('count_camere1');
+
+            if (error) {
+                console.error('Errore:', error);
+                setErrorCountMessage('Errore nel caricamento del form!');
+            } else {
+                setNumeroCamere(data);
+                setErrorCountMessage('');
+            }
+        };
+        fetchCountCamere();
+    }, []);
 
 
     const handleChange = (e) => {
@@ -73,6 +93,37 @@ function Camere() {
             setErrorMessage("");
         }
     }
+
+    if (errorCount.length > 0) return (
+        <div className={`form-error ${errorCount ? 'visible' : ''}`}>
+            {errorCount}
+        </div>
+    )
+
+    if (numeroCamere >= maxCamere) return (
+        <div className="camere-esaurite">
+            <h2>Camere esaurite!</h2>
+
+            <p>
+                Purtroppo tutte le camere a disposizione
+                dagli sposi sono state prenotate.<br></br>
+                Sarà comunque possibile soggiornare nelle
+                strutture B&B presenti nelle vicinanze.<br></br>
+                Per ricevere maggiori informazioni o supporto
+                nella ricerca di una sistemazione, potete
+                contattare la nostra Wedding Planner:
+            </p>
+
+            <a href="tel:+390000000000">
+                <strong>Tel. 000 0000000</strong>
+            </a>
+
+            <p><br></br>
+                Ci scusiamo per il disagio e vi ringraziamo
+                per la comprensione!
+            </p>
+        </div>
+    )
 
     return (
 
