@@ -5,7 +5,7 @@ import SuccessModal from "./SuccessModal.jsx";
 
 function Camere() {
 
-    const maxCamere = 5;
+    const maxCamere = 8;
 
     const [formData, setFormData] = useState({
         nome: '',
@@ -114,7 +114,7 @@ function Camere() {
             </p>
 
             <a href="tel:+390000000000">
-                <strong>Tel. 000 0000000</strong>
+                <strong>Tel. +39 377 096 5392</strong>
             </a>
 
             <p><br></br>
