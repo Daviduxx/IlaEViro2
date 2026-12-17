@@ -7,7 +7,7 @@ function PhotoCarousel() {
         {
             src: '/7.webp',
             alt: 'Un momento insieme',
-            caption: 'Le nostre origini punk!'
+            caption: 'La nostra prima foto insieme'
         },
         {
             src: '/5.webp',
@@ -22,7 +22,7 @@ function PhotoCarousel() {
         {
             src: '/4.webp',
             alt: 'Un giorno felice',
-            caption: 'Stiamo bene nei panni dei Peaky Blinders!'
+            caption: 'Un amore fuori dal tempo'
         },
         {
             src: '/2.webp',
@@ -37,7 +37,7 @@ function PhotoCarousel() {
         {
             src: '/1.webp',
             alt: 'Un giorno felice',
-            caption: 'Amavamo il vintage da prima che andasse di moda!'
+            caption: 'La danza ci ha fatto incontrare: una storia cotruita passo dopo passo'
         },
         {
             src: '/8.webp',

@@ -34,7 +34,7 @@ const eventi = [
     {
         orario: '18:00',
         titolo: 'Open Bar',
-        descrizione: 'Si beve e si balla in pieno stile anni \'30',
+        descrizione: 'Si beve e si balla!',
         icona: '🍹'
     }
 ];

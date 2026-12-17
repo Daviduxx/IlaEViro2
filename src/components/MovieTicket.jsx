@@ -34,6 +34,10 @@ function MovieTicket() {
                 </div>
 
             </div>
+            <div className="dressCode">
+                <h3>Dress Code</h3>
+                <p>Non è un obbligo, ma vi invitiamo calorosamente ad immergervi nell'epoca!</p>
+            </div>
             <LocationButton />
         </div>
     );

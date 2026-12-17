@@ -113,7 +113,7 @@ function Camere() {
                 contattare la nostra Wedding Planner:
             </p>
 
-            <a href="tel:+390000000000">
+            <a href="tel:+393770965392">
                 <strong>Tel. +39 377 096 5392</strong>
             </a>
 
@@ -207,7 +207,7 @@ function Camere() {
                         {/* Numero letti aggiuntivi */}
                         <div className="form-group">
                             <label htmlFor="numeroBambini">
-                                Ogni camera ha un letto matrimoniale per due persone. Indica qui se hai bisogno di uno o più letti aggintivi.
+                                Ogni camera ha un letto matrimoniale per due persone. Indica qui se hai bisogno di uno o più letti aggiuntivi.
                             </label>
                             <input
                                 type="number"

@@ -9,7 +9,7 @@ function Abovefold() {
             <div className="container">
                 <Navbar></Navbar>
                 <h3>Il matrimonio di</h3>
-                <h1>Ilaria & Giulio</h1>
+                <h1>Giulio & Ilaria</h1>
                 <h2>Una storia da vivere <br></br>con voi</h2>
                 <SectionDivider></SectionDivider>
                 <h4>Siamo lieti di invitarvi ufficialmente alla <br></br>prima cinematografica più attessa dell'anno!</h4>
@@ -29,7 +29,7 @@ function Abovefold() {
                             </div>
                             <div>
                                 <h6>LA SPOSA</h6>
-                                <h5>Ilaria <br></br>Aziomonti</h5>
+                                <h5>Ilaria <br></br>Azimonti</h5>
                             </div>
                         </div>
                     </div>

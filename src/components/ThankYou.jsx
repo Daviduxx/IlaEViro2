@@ -28,7 +28,7 @@ function ThankYou() {
                 <div className="thankyou-divider">✦</div>
 
                 <p className="thankyou-message">
-                    Il nostro prossimo sogno? Un road trip alla scoperta dell’Irlanda, una terra che amiamo e che significa tanto per noi! Se vi farà piacere aiutarci a realizzare questa avventura, abbiamo lasciato qui qualche informazione. Ogni contributo sarà un pensiero speciale da portare con noi lungo il viaggio!
+                    Ogni bella storia merita un capitolo, il nostro si chiama Irlanda: un viaggio di nozze on the road tutto da percorrere, nuovi orizzonti da scoprire e un sogno finalmente pronto a diventare realtà. Se vorrete accompagnarci anche in questa avventura, ogni contributo sarà un piccolo pezzo di strada che faremo insieme, anche da lontano!
                 </p>
 
                 <div className="gift-card">
@@ -42,7 +42,7 @@ function ThankYou() {
                     <div className="gift-details">
 
                         <span>INTESTATARIO</span>
-                        <p>Ilaria Andrea Azimonti</p>
+                        <p>Azimonti Ilaria Andrea</p>
 
                         <span>IBAN</span>
                         <p className="gift-iban">IT50 K030 6930 5511 0000 0006 137</p>
