@@ -164,9 +164,13 @@ function Ospiti() {
                     .reduce((s, o) => s + o.numeroBambini, 0)}</p>
                 <p>Sono state segnalate {ospiti
                     .filter((o) => o.intolleranze != '')
+                    .filter((o) => o.partecipa === true)
                     .length
                 } intolleranze o allergie</p>
-
+                <p>Persone che hanno rifiutato l'invito: {ospiti
+                    .filter((o) => o.partecipa === false)
+                    .reduce((s, o) => s + o.numeroTotale, 0)
+                }</p>
             </div>
 
             {errorMessage && (
