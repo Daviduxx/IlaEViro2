@@ -26,7 +26,7 @@ function Rsvp() {
             case '22P02':
                 return 'Attenzione! Inserisci un numero valido!'
             case '23514':
-                return 'Attenzione! I dati non sono inseriti correttamente';
+                return 'Attenzione! Controlla di aver inserito tutti i dati obbligatori';
             default:
                 return 'Attenzione! Si è verificato un problema. Verifica che i campi siano inseriti correttamente'
         }
@@ -62,7 +62,6 @@ function Rsvp() {
             setShowSuccess(false);
         } else {
             setInviato(true)
-            console.log(formData)
 
             setFormData({
                 partecipa: true,
@@ -137,6 +136,7 @@ function Rsvp() {
                                 onChange={handleChange}
                                 placeholder="Es: Mario, Chiara"
                                 maxLength={100}
+                                minLength={2}
                                 required
                             />
                         </div>

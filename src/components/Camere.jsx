@@ -55,6 +55,18 @@ function Camere() {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
+
+        if (name === 'numero_telefono') {
+            const valorePulito = value.replace(/[^0-9+\s]/g, '');
+
+            setFormData(prev => ({
+                ...prev,
+                [name]: valorePulito
+            }));
+
+            return;
+        }
+
         setFormData({
             ...formData,
             [name]: value
@@ -63,6 +75,15 @@ function Camere() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        const telefonoValido = /^\+?[0-9\s]{6,20}$/.test(
+            formData.numero_telefono.trim()
+        );
+
+        if (!telefonoValido) {
+            setErrorMessage('Inserisci un numero di telefono valido')
+            return;
+        }
 
         const { error } = await supabase
             .from('CAMERE')
@@ -80,7 +101,6 @@ function Camere() {
             setErrorMessage(handleError(error))
             setShowSuccess(false);
         } else {
-            console.log(formData)
             setInviato(true)
 
             setFormData({
@@ -185,6 +205,7 @@ function Camere() {
                                 placeholder="Es. +39 333 123 4567"
                                 required
                                 maxLength={20}
+                                pattern="^\+?[0-9\s]{6,20}$"
                             />
                         </div>
 
