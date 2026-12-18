@@ -141,6 +141,14 @@ function Camere() {
         }
     };
 
+    const totalePersone = camere.reduce(
+        (sum, o) => sum + Number(o.numero_persone || 0), 0
+    );
+
+    const totaleLettiAggiuntivi = camere.reduce(
+        (sum, o) => sum + Number(o.letti_aggiuntivi || 0), 0
+    );
+
 
     // RENDERING
     if (loading) {
@@ -153,11 +161,26 @@ function Camere() {
 
             <h2>Lista Camere prenotate</h2>
 
-            <div className="count">
+            <div className="dashboard-stats">
 
-                <p>Registrazioni totali: {camere.length}</p>
-                <p>Numero persone prenotate: {camere.reduce((s, o) => s + o.numero_persone, 0)}</p>
-                <p>Letti aggiuntivi richiesti: {camere.reduce((s, o) => s + o.letti_aggiuntivi, 0)}</p>
+                <div className="stat-card">
+                    <span className="stat-label">Registrazioni totali</span>
+                    <span className="stat-number">{camere.length}</span>
+                    <span className="stat-description">Prenotazioni ricevute</span>
+                </div>
+
+                <div className="stat-card highlight">
+                    <span className="stat-label">Persone prenotate</span>
+                    <span className="stat-number">{totalePersone}</span>
+                    <span className="stat-description">Ospiti nelle camere</span>
+                </div>
+
+                <div className="stat-card">
+                    <span className="stat-label">Letti aggiuntivi</span>
+                    <span className="stat-number">{totaleLettiAggiuntivi}</span>
+                    <span className="stat-description">Richieste ricevute</span>
+                </div>
+
             </div>
 
             {errorMessage && (

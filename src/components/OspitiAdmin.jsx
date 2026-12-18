@@ -141,36 +141,69 @@ function Ospiti() {
         }
     };
 
+    const partecipanti = ospiti.filter(o => o.partecipa === true);
+    const rifiuti = ospiti.filter(o => o.partecipa === false);
+
+    const totalePartecipanti = partecipanti.reduce(
+        (sum, o) => sum + Number(o.numeroTotale || 0), 0
+    );
+
+    const totaleBambini = partecipanti.reduce(
+        (sum, o) => sum + Number(o.numeroBambini || 0), 0
+    );
+
+    const totaleIntolleranze = partecipanti.filter(
+        o => o.intolleranze?.trim() !== ''
+    ).length;
+
+    const totaleRifiuti = rifiuti.reduce(
+        (sum, o) => sum + Number(o.numeroTotale || 0), 0
+    );
 
     // RENDERING
     if (loading) {
         return <p>Caricamento ospiti...</p>;
     }
 
+
+
     return (
 
         <section className="dashboard-ospiti">
 
             <h2>Lista Partecipanti</h2>
-            <div className="count">
+            <div className="dashboard-stats">
 
-                <p>Registrazioni totali: {ospiti.length}</p>
-                <p>Numero partecipanti: {ospiti
-                    .filter((o) => o.partecipa === true)
-                    .reduce((s, o) => s + o.numeroTotale, 0)}</p>
+                <div className="stat-card">
+                    <span className="stat-label">Registrazioni totali</span>
+                    <span className="stat-number">{ospiti.length}</span>
+                    <span className="stat-description">Risposte ricevute</span>
+                </div>
 
-                <p>Numero bambini: {ospiti
-                    .filter((o) => o.partecipa === true)
-                    .reduce((s, o) => s + o.numeroBambini, 0)}</p>
-                <p>Sono state segnalate {ospiti
-                    .filter((o) => o.intolleranze != '')
-                    .filter((o) => o.partecipa === true)
-                    .length
-                } intolleranze o allergie</p>
-                <p>Persone che hanno rifiutato l'invito: {ospiti
-                    .filter((o) => o.partecipa === false)
-                    .reduce((s, o) => s + o.numeroTotale, 0)
-                }</p>
+                <div className="stat-card">
+                    <span className="stat-label">Partecipanti</span>
+                    <span className="stat-number">{totalePartecipanti}</span>
+                    <span className="stat-description">Persone confermate</span>
+                </div>
+
+                <div className="stat-card">
+                    <span className="stat-label">Bambini</span>
+                    <span className="stat-number">{totaleBambini}</span>
+                    <span className="stat-description">Tra i partecipanti</span>
+                </div>
+
+                <div className="stat-card">
+                    <span className="stat-label">Allergie e intolleranze</span>
+                    <span className="stat-number">{totaleIntolleranze}</span>
+                    <span className="stat-description">Segnalazioni ricevute</span>
+                </div>
+
+                <div className="stat-card">
+                    <span className="stat-label">Inviti rifiutati</span>
+                    <span className="stat-number">{totaleRifiuti}</span>
+                    <span className="stat-description">Persone non presenti</span>
+                </div>
+
             </div>
 
             {errorMessage && (
