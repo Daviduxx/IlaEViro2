@@ -359,15 +359,24 @@ function Ospiti() {
                                 <div className="dettagli-content">
 
                                     {Object.entries(ospiteSelezionato).map(([key, value]) => (
-                                        <div className="dettaglio-riga" key={key}>
-                                            <strong>{key}</strong>
+                                        key === 'created_at' ? (
+                                            <div className="dettaglio-riga" key={key}>
+                                                <strong>Creato</strong>
+                                                <span>
+                                                    {new Date(value).toLocaleString('it-IT')}
+                                                </span>
+                                            </div>
+                                        ) : (
+                                            <div className="dettaglio-riga" key={key}>
+                                                <strong>{key}</strong>
 
-                                            <span>
-                                                {typeof value === "boolean"
-                                                    ? (value ? "Sì" : "No")
-                                                    : value ?? "-"}
-                                            </span>
-                                        </div>
+                                                <span>
+                                                    {typeof value === "boolean"
+                                                        ? (value ? "Sì" : "No")
+                                                        : value ?? "-"}
+                                                </span>
+                                            </div>
+                                        )
                                     ))}
 
                                 </div>
