@@ -106,6 +106,22 @@ function CambioPassword() {
 
             </form>
 
+            <div className="password-policy">
+
+                <p className="policy-title">
+                    La password deve contenere:
+                </p>
+
+                <ul>
+                    <li>Almeno 8 caratteri</li>
+                    <li>Almeno una lettera maiuscola (A-Z)</li>
+                    <li>Almeno una lettera minuscola (a-z)</li>
+                    <li>Almeno un numero (0-9)</li>
+                    <li>Almeno un carattere speciale (!, @, #, $, ecc.)</li>
+                </ul>
+
+            </div>
+
         </section>
     );
 }
