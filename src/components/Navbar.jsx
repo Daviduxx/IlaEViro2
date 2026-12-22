@@ -22,16 +22,15 @@ function Navbar() {
             {
                 session && (
                     <button
-                        className="hamburger"
+                        className={`hamburger ${menuOpen ? 'active' : ''}`}
                         onClick={() => setMenuOpen(!menuOpen)}
-                        aria-label="Apri o chiudi il menu"
+                        aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}
                         aria-expanded={menuOpen}
                     >
                         <span></span>
                         <span></span>
                         <span></span>
                     </button>
-
                 )
             }
 
