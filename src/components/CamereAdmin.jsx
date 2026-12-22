@@ -71,8 +71,6 @@ function Camere() {
     const handleSave = async () => {
 
         try {
-
-            console.log(formData)
             const { data, error } = await supabase
                 .from("CAMERE")
                 .update(formData)

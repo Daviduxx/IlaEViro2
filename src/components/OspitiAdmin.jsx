@@ -71,8 +71,6 @@ function Ospiti() {
     const handleSave = async () => {
 
         try {
-
-            console.log(formData)
             const { data, error } = await supabase
                 .from("OSPITI")
                 .update(formData)
